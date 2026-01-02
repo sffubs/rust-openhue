@@ -1,0 +1,42 @@
+[package]
+name = "openhue"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <you@example.com>"]
+description = "Rust bindings for the Philips Hue REST API (CLIP v2) based on OpenHUE OpenAPI specification"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/yourusername/openhue"
+keywords = ["hue", "philips", "smart-home", "api", "iot"]
+categories = ["api-bindings", "web-programming::http-client"]
+
+[dependencies]
+progenitor-client = "0.8"
+reqwest = { version = "0.12", features = ["json", "rustls-tls"], default-features = false }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.0", features = ["rt", "macros", "rt-multi-thread", "io-util"] }
+tokio-util = { version = "0.7", features = ["io"] }
+thiserror = "1.0"
+bytes = "1.0"
+futures-core = "0.3"
+futures-util = "0.3"
+async-stream = "0.3"
+chrono = { version = "0.4", features = ["serde"] }
+regress = "0.10"
+toml = "0.8"
+clap = { version = "4.5", features = ["derive"] }
+
+[build-dependencies]
+progenitor = "0.8"
+syn = "2.0"
+prettyplease = "0.2"
+serde_yaml = "0.9"
+openapiv3 = "2.0"
+
+[dev-dependencies]
+tokio = { version = "1.0", features = ["full"] }
+toml = "0.8"
+
+[[bin]]
+name = "hue"
+path = "src/bin/hue.rs"
